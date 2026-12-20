@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".MainActivity">
+
+    <!-- CheckBox 1: Techno Liveradio (Original) -->
+    <CheckBox
+        android:id="@+id/checkboxOriginal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Techno Liveradio (Original)"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- CheckBox 2: Chillout Stream (Neu) -->
+    <CheckBox
+        android:id="@+id/checkboxChillout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Chillout Stream (Somafm)"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/checkboxOriginal" />
+
+    <!-- CheckBox 3: Ambient Music (Neu) -->
+    <CheckBox
+        android:id="@+id/checkboxAmbient"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ambient Music (Hirschmilch)"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/checkboxChillout" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
