@@ -16,8 +16,6 @@ import java.util.Arrays;
 
 public class MainActivity extends AppCompatActivity {
 
-    GridView gridView;
-
     ArrayList<Station> stationList = new ArrayList<>(Arrays.asList(
             new Station(R.drawable.dronezone, "Drone Zone", "SomaFM", "San Francisco", "https://ice2.somafm.com/dronezone-128-mp3"),
             new Station(R.drawable.psitrance, "Chillout", "Psyradio", "Stockholm", "http://streamer.psyradio.org:8020/;listen.mp3"),
@@ -74,6 +72,7 @@ public class MainActivity extends AppCompatActivity {
             new Station(R.drawable.onemixlogo, "Trance", "1 Mix Radio", "GB", "https://fr2.1mix.co.uk:8000/320"),
             new Station(R.drawable.technoloversvocaltrance, "Vocal Trance", "TechnoLovers", "Köln", "https://0nlineradio.stream42.radiohost.de/technolovers-vocal-trance")
     ));
+    GridView gridView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

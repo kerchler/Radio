@@ -15,7 +15,6 @@ import androidx.core.app.NotificationCompat;
 public class MusicService extends Service {
 
     private MediaPlayer mediaPlayer;
-    private String currentStreamUrl;
     private NotificationManager notificationManager;
     private static final String CHANNEL_ID = "RadioPlaybackChannel";
     private static final int NOTIFICATION_ID = 1;
@@ -32,7 +31,6 @@ public class MusicService extends Service {
         // Wir prüfen, ob eine URL im Intent übergeben wurde
         String url = intent.getStringExtra("STREAM_URL");
         if (url != null) {
-            currentStreamUrl = url;
             startStream(url);
         }
         // Die Service-Operation fortsetzen, selbst wenn die Activity beendet wird

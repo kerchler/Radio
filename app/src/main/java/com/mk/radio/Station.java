@@ -9,10 +9,8 @@ public class Station {
     final private String s2;
     final private String s3;
     final private int imgid;
-
     boolean active = false;
     View view;
-
     final String url;
     String imagefilename;
 
@@ -68,7 +66,7 @@ public class Station {
     public void setActive(boolean active) {
         this.active = active;
         if(getView() != null) {
-            getView().setBackgroundColor(active ? Color.GREEN : Color.BLACK);
+            getView().setBackgroundColor(active ? new Color().rgb(245, 222, 179): Color.BLACK);
             getView().invalidate();
         }
     }
