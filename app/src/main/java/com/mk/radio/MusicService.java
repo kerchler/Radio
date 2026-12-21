@@ -57,16 +57,30 @@ public class MusicService extends Service {
         try {
             mediaPlayer.reset();
             mediaPlayer.setDataSource(url);
-            mediaPlayer.prepare(); 
-            mediaPlayer.start();
-            Log.d("MusicService", "Stream erfolgreich im Service gestartet: " + url);
-            
-            // Benachrichtigung erstellen, um den Service im Vordergrund zu halten
-            Notification notification = buildNotification();
-            startForeground(NOTIFICATION_ID, notification);
-            
+
+            // Set Listener für erfolgreiche Vorbereitung (Async)
+            mediaPlayer.setOnPreparedListener(mp -> {
+                mp.start();
+                Log.d("MusicService", "Stream erfolgreich im Service gestartet (Async): " + url);
+
+                // Benachrichtigung erstellen, um den Service im Vordergrund zu halten
+                Notification notification = buildNotification();
+                startForeground(NOTIFICATION_ID, notification);
+            });
+
+            // Set Listener für Fehler
+            mediaPlayer.setOnErrorListener((mp, what, extra) -> {
+                Log.e("MusicService", "Fehler beim Stream-Start (Async): " + what + ", Extra: " + extra);
+                // Service stoppen, wenn der Stream fehlschlägt
+                stopSelf();
+                return true; // Signalisiert, dass der Fehler behandelt wurde
+            });
+
+            mediaPlayer.prepareAsync();
+            Log.e("MusicService", "async done");
+
         } catch (Exception e) {
-            Log.e("MusicService", "Fehler beim Starten des Streams im Service: " + e.getMessage());
+            Log.e("MusicService", "Fehler beim Vorbereiten des Streams: " + e.getMessage());
         }
     }
 
@@ -76,7 +90,7 @@ public class MusicService extends Service {
             mediaPlayer.stop();
             mediaPlayer.reset();
             mediaPlayer = null;
-            
+
             // Service stoppen und Benachrichtigung entfernen
             stopSelf();
             Log.d("MusicService", "Stream gestoppt und Service beendet.");

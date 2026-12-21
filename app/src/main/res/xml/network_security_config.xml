@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">streamer.psyradio.org</domain>
+        <domain includeSubdomains="true">goanight.stream.laut.fm</domain>
+        <domain includeSubdomains="true">94.130.113.214</domain>
+        <domain includeSubdomains="true">toxor.de</domain>
+        <domain includeSubdomains="true">fluxfm.streamabc.net</domain>
+        <domain includeSubdomains="true">stream.trance.ie</domain>
+        <domain includeSubdomains="true">live.leanstream.co</domain>
+        <domain includeSubdomains="true">media-ssl.musicradio.com</domain>
+        <domain includeSubdomains="true">www.radioproton.at</domain>
+        <domain includeSubdomains="true">spacetravelradio.de</domain>
+        <domain includeSubdomains="true">streams.echoesofbluemars.org</domain>
+        <domain includeSubdomains="true">s3.viastreaming.net</domain>
+        <domain includeSubdomains="true">node-2.promo-cloud.com</domain>
+        <domain includeSubdomains="true">live.trance.ie</domain>
+        <domain includeSubdomains="true">radio.jointil.net</domain>
+        <domain includeSubdomains="true">gbfm.tibus.stream</domain>
+    </domain-config>
+</network-security-config>
