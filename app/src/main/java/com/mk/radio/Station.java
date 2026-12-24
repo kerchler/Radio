@@ -12,16 +12,6 @@ public class Station {
     boolean active = false;
     View view;
     final String url;
-    String imagefilename;
-
-    public Station(int imgid, String s1, String s2, String s3, String url, String imagefilename) {
-        this.s1 = s1;
-        this.imgid = imgid;
-        this.s2 = s2;
-        this.s3 = s3;
-        this.url = url;
-        this.imagefilename = imagefilename;
-    }
 
     public Station(int imgid, String s1, String s2, String s3, String url) {
         this.s1 = s1;

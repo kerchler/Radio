@@ -6,9 +6,12 @@ import android.app.NotificationManager;
 import android.app.Service;
 import android.content.Intent;
 import android.media.MediaPlayer;
+import android.media.MediaTimestamp;
 import android.os.IBinder;
 import android.util.Log;
+import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
 
@@ -48,6 +51,7 @@ public class MusicService extends Service {
         }
     }
 
+
     private void startStream(String url) {
         if (mediaPlayer == null) {
             mediaPlayer = new MediaPlayer();
@@ -68,6 +72,7 @@ public class MusicService extends Service {
 
             // Set Listener für Fehler
             mediaPlayer.setOnErrorListener((mp, what, extra) -> {
+                Toast.makeText(getApplicationContext(),"error "+ what + ", Extra: " + extra, Toast.LENGTH_LONG).show();
                 Log.e("MusicService", "Fehler beim Stream-Start (Async): " + what + ", Extra: " + extra);
                 // Service stoppen, wenn der Stream fehlschlägt
                 stopSelf();

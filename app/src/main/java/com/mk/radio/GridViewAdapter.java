@@ -42,15 +42,8 @@ public class GridViewAdapter extends ArrayAdapter<Station> {
         TextView s2TV = listitemView.findViewById(R.id.idTV2);
         TextView s3TV = listitemView.findViewById(R.id.idTV3);
         ImageView imageView = listitemView.findViewById(R.id.idImg);
-        if (model.imagefilename == null) {
-            imageView.setImageResource(model.getImgid());
-        } else {
-//                Bitmap bmImg = BitmapFactory.decodeFile(model.imagefilename);
-            File f = new File(model.imagefilename);
-            //               imageView.setImageBitmap(BitmapFactory.decodeFile(f.getAbsolutePath()));
-            imageView.setImageURI(Uri.fromFile(f));
-        }
 
+        imageView.setImageResource(model.getImgid());
         s1TV.setText(model.getS1());
         s2TV.setText(model.getS2());
         s3TV.setText(model.getS3());

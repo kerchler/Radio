@@ -12,7 +12,29 @@
         android:layout_height="match_parent"
         android:horizontalSpacing="6dp"
         android:numColumns="1"
-
         android:verticalSpacing="1dp" />
 
+    <ImageButton
+        android:id="@+id/btnLauter"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="16dp"
+        android:src="@drawable/lauter"
+        android:background="@android:color/transparent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:contentDescription="Lauter"/>
+
+    <ImageButton
+        android:id="@+id/btnLeiser"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:background="@android:color/transparent"
+        android:contentDescription="Leiser"
+        android:src="@drawable/leiser" />
 </androidx.constraintlayout.widget.ConstraintLayout>

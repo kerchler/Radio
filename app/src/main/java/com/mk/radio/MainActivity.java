@@ -1,21 +1,31 @@
 package com.mk.radio; // Dein Paket
 
+import static android.view.View.INVISIBLE;
+
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.media.AudioManager;
+import android.media.MediaPlayer;
 import android.os.Bundle;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.AdapterView;
 import android.util.Log;
 import android.widget.GridView;
+import android.widget.ImageButton;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-public class MainActivity extends AppCompatActivity {
-
+public class MainActivity extends AppCompatActivity implements Runnable {
+    //  r /home/me/AndroidStudioProjects/Radio/app/build/outputs/apk/debug/app-debug.apk
+    /// home/me/StudioProjects/webradio-deletion_scheduled-47135305/app/build/outputs/apk/release
     ArrayList<Station> stationList = new ArrayList<>(Arrays.asList(
             new Station(R.drawable.dronezone, "Drone Zone", "SomaFM", "San Francisco", "https://ice2.somafm.com/dronezone-128-mp3"),
             new Station(R.drawable.psitrance, "Chillout", "Psyradio", "Stockholm", "http://streamer.psyradio.org:8020/;listen.mp3"),
@@ -72,21 +82,38 @@ public class MainActivity extends AppCompatActivity {
             new Station(R.drawable.onemixlogo, "Trance", "1 Mix Radio", "GB", "https://fr2.1mix.co.uk:8000/320"),
             new Station(R.drawable.technoloversvocaltrance, "Vocal Trance", "TechnoLovers", "Köln", "https://0nlineradio.stream42.radiohost.de/technolovers-vocal-trance")
     ));
-    GridView gridView;
+    private GridView gridView;
+
+    private AudioManager audioManager;
+
+    static boolean isPlaying = false;
+
+    static long nextTouchtime = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
+        boolean isPanel = new File("/sdcard/DCIM/webradio/panel").exists();
+        int numcolums = 1;
         super.onCreate(savedInstanceState);
+        if (isPanel) {
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+
+            numcolums = 2;
+        } else {
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        }
 //        getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,WindowManager.LayoutParams.FLAG_FULLSCREEN);
         setContentView(R.layout.activity_main);
         gridView = findViewById(R.id.idGVcourses);
-        gridView.setNumColumns(1);
+        gridView.setNumColumns(numcolums);
         GridViewAdapter adapter = new GridViewAdapter(this, stationList);
         gridView.setAdapter(adapter);
         gridView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                if(stationList.get(position).isActive()) {
+                if (stationList.get(position).isActive()) {
                     stationList.get(position).setActive(false);
                     stopStream();
                 } else {
@@ -97,12 +124,54 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
         });
+        ImageButton btnLauter = findViewById(R.id.btnLauter);
+        ImageButton btnLeiser = findViewById(R.id.btnLeiser);
+        audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+        if (!isPanel) {
+            btnLauter.setVisibility(INVISIBLE);
+            btnLeiser.setVisibility(INVISIBLE);
+        } else {
+            btnLauter.setOnTouchListener(new View.OnTouchListener() {
+                                             @Override
+                                             public boolean onTouch(View view, MotionEvent motionEvent) {
+                                                 long t = System.currentTimeMillis();
+                                                 if(t>nextTouchtime ) {
+                                                     audioManager.adjustVolume(
+                                                             AudioManager.ADJUST_RAISE, AudioManager.FLAG_PLAY_SOUND | AudioManager.FLAG_SHOW_UI
+                                                     );
+                                                     nextTouchtime = t + 200;
+                                                 }
+                                                 return false;
+                                             }
+                                         }
+            );
+
+
+            btnLeiser.setOnTouchListener(new View.OnTouchListener() {
+                                             @Override
+                                             public boolean onTouch(View view, MotionEvent motionEvent) {
+                                                 long t = System.currentTimeMillis();
+                                                 if(t>nextTouchtime ) {
+                                                     audioManager.adjustVolume(
+                                                             AudioManager.ADJUST_LOWER, AudioManager.FLAG_PLAY_SOUND | AudioManager.FLAG_SHOW_UI
+                                                     );
+                                                     nextTouchtime = t + 200;
+                                                 }
+                                                 return false;
+                                             }
+                                         }
+            );
+            new Thread(this).start();
+        }
+
     }
+
     private void startStream(String url) {
         Intent serviceIntent = new Intent(this, MusicService.class);
         serviceIntent.putExtra("STREAM_URL", url);
         // Startet den Service im Vordergrund
         startService(serviceIntent);
+        isPlaying = true;
         Log.d("MainActivity", "Service gestartet für URL: " + url);
     }
 
@@ -112,6 +181,7 @@ public class MainActivity extends AppCompatActivity {
     private void stopStream() {
         Intent serviceIntent = new Intent(this, MusicService.class);
         stopService(serviceIntent);
+        isPlaying = false;
         Log.d("MainActivity", "Service beendet.");
     }
 
@@ -120,5 +190,25 @@ public class MainActivity extends AppCompatActivity {
         super.onDestroy();
         // Stoppt den Service, wenn die Activity komplett geschlossen wird
         stopStream();
+    }
+
+    @Override
+    public void run() {
+        while (true) {
+            try {
+                Thread.sleep(120000);
+                if (!MainActivity.isPlaying) {
+                    Log.d("MainActivity", "ping.");
+                    MediaPlayer mm = MediaPlayer.create(MainActivity.this, R.raw.w20a);
+                    mm.setVolume(0.73f, 0.73f);
+                    mm.start();
+                    Thread.sleep(3100);
+                    mm.stop();
+                    mm.release();
+                }
+            } catch (InterruptedException e) {
+
+            }
+        }
     }
 }
